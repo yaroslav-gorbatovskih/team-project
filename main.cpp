@@ -1,36 +1,59 @@
-// Командный проект. Группа ПИ-63.
-// Команда: Горбатовских (в. 6, техлид), Лунёв (в. 15), Воронин (в. 5).
+#include "vronin.h"
 #include <iostream>
-// === БЛОК ПОДКЛЮЧЕНИЙ: каждый участник добавляет свой заголовочный файл ===
-// #include "gorbatovskih.h"
-// #include "lunev.h"
-// #include "voronin.h"
-// === КОНЕЦ БЛОКА ПОДКЛЮЧЕНИЙ ===
+#include <limits>
+
 using namespace std;
+
+double readPositiveDouble(const char* prompt) {
+    double value;
+    while (true) {
+        cout << prompt;
+        cin >> value;
+        if (cin.fail() || value <= 0) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Ошибка: введите положительное число.\n";
+        } else {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return value;
+        }
+    }
+}
 
 int main() {
     int choice;
-
     do {
-        cout << "\n=== Командный проект: сборник расчётов ===\n";
-        // === БЛОК МЕНЮ: каждый участник добавляет свои пункты ===
-
-        // === КОНЕЦ БЛОКА МЕНЮ ===
-        cout << "0. Выход\n";
-        cout << "Выберите пункт: ";
+        cout << "\n=== Меню (Вариант 5) ===\n";
+        cout << "1 - Площадь равностороннего треугольника\n";
+        cout << "2 - Периметр равностороннего треугольника\n";
+        cout << "3 - Высота равностороннего треугольника\n";
+        cout << "0 - Выход\n";
+        cout << "Выбор: ";
         cin >> choice;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         switch (choice) {
-            // === БЛОК ОБРАБОТКИ: каждый участник добавляет свои case ===
-
-            // === КОНЕЦ БЛОКА ОБРАБОТКИ ===
+            case 1: {
+                double a = readPositiveDouble("Введите сторону a: ");
+                cout << "Площадь = " << equilateralArea(a) << "\n";
+                break;
+            }
+            case 2: {
+                double a = readPositiveDouble("Введите сторону a: ");
+                cout << "Периметр = " << equilateralPerimeter(a) << "\n";
+                break;
+            }
+            case 3: {
+                double a = readPositiveDouble("Введите сторону a: ");
+                cout << "Высота = " << equilateralHeight(a) << "\n";
+                break;
+            }
             case 0:
-                cout << "Работа завершена.\n";
+                cout << "Выход.\n";
                 break;
             default:
-                cout << "Такого пункта нет.\n";
+                cout << "Неверный пункт.\n";
         }
     } while (choice != 0);
-
     return 0;
 }
