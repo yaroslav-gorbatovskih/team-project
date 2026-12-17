@@ -1,15 +1,6 @@
-#ifndef VRONIN_H
-#define VRONIN_H
-
-#include <cmath>
-
-// Площадь равностороннего треугольника со стороной a
-double equilateralArea(double a);
-
-// Периметр равностороннего треугольника со стороной a
-double equilateralPerimeter(double a);
-
-// Высота равностороннего треугольника со стороной a
-double equilateralHeight(double a);
-
-#endif // VRONIN_H
+#ifndef VORONIN_H
+#define VORONIN_H
+// Функции варианта 5: треугольник по трём сторонам (Воронин)
+double heronArea(double a, double b, double c);
+double trianglePerimeter(double a, double b, double c);
+#endif // VORONIN_H

@@ -1,17 +1,9 @@
 #include "voronin.h"
 #include <cmath>
-
-// Площадь равностороннего треугольника со стороной a
-double equilateralArea(double a) {
-    return (sqrt(3.0) / 4.0) * a * a;
+double heronArea(double a, double b, double c) {
+    double p = (a + b + c) / 2.0;
+    return sqrt(p * (p - a) * (p - b) * (p - c));
 }
-
-// Периметр равностороннего треугольника со стороной a
-double equilateralPerimeter(double a) {
-    return 3.0 * a;
-}
-
-// Высота равностороннего треугольника со стороной a
-double equilateralHeight(double a) {
-    return (a * sqrt(3.0)) / 2.0;
+double trianglePerimeter(double a, double b, double c) {
+    return a + b + c;
 }

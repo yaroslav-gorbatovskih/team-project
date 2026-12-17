@@ -1,59 +1,94 @@
-#include "vronin.h"
+// Командный проект. Группа ПИ-63.
+// Команда: Горбатовских (в. 6, техлид), Лунёв (в. 15), Воронин (в. 5).
 #include <iostream>
-#include <limits>
-
+// === БЛОК ПОДКЛЮЧЕНИЙ: каждый участник добавляет свой заголовочный файл ===
+#include "gorbatovskih.h"
+// #include "lunev.h"
+#include "voronin.h"
+// === КОНЕЦ БЛОКА ПОДКЛЮЧЕНИЙ ===
 using namespace std;
-
-double readPositiveDouble(const char* prompt) {
-    double value;
-    while (true) {
-        cout << prompt;
-        cin >> value;
-        if (cin.fail() || value <= 0) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Ошибка: введите положительное число.\n";
-        } else {
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            return value;
-        }
-    }
-}
 
 int main() {
     int choice;
+
     do {
-        cout << "\n=== Меню (Вариант 5) ===\n";
-        cout << "1 - Площадь равностороннего треугольника\n";
-        cout << "2 - Периметр равностороннего треугольника\n";
-        cout << "3 - Высота равностороннего треугольника\n";
-        cout << "0 - Выход\n";
-        cout << "Выбор: ";
+        cout << "\n=== Командный проект: сборник расчётов ===\n";
+        // === БЛОК МЕНЮ: каждый участник добавляет свои пункты ===
+        cout << "1. Площадь равностороннего треугольника\n";
+        cout << "2. Периметр равностороннего треугольника\n";
+        cout << "3. Высота равностороннего треугольника\n";
+        cout << "6. Площадь треугольника по трём сторонам (Герон)\n";
+        cout << "7. Периметр треугольника по трём сторонам\n";
+        // === КОНЕЦ БЛОКА МЕНЮ ===
+        cout << "0. Выход\n";
+        cout << "Выберите пункт: ";
         cin >> choice;
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         switch (choice) {
+            // === БЛОК ОБРАБОТКИ: каждый участник добавляет свои case ===
             case 1: {
-                double a = readPositiveDouble("Введите сторону a: ");
-                cout << "Площадь = " << equilateralArea(a) << "\n";
+                double a;
+                cout << "Введите сторону a: ";
+                cin >> a;
+                if (a <= 0) {
+                    cout << "Ошибка: сторона должна быть больше 0.\n";
+                } else {
+                    cout << "Площадь = " << equilateralArea(a) << "\n";
+                }
                 break;
             }
             case 2: {
-                double a = readPositiveDouble("Введите сторону a: ");
-                cout << "Периметр = " << equilateralPerimeter(a) << "\n";
+                double a;
+                cout << "Введите сторону a: ";
+                cin >> a;
+                if (a <= 0) {
+                    cout << "Ошибка: сторона должна быть больше 0.\n";
+                } else {
+                    cout << "Периметр = " << equilateralPerimeter(a) << "\n";
+                }
                 break;
             }
             case 3: {
-                double a = readPositiveDouble("Введите сторону a: ");
-                cout << "Высота = " << equilateralHeight(a) << "\n";
+                double a;
+                cout << "Введите сторону a: ";
+                cin >> a;
+                if (a <= 0) {
+                    cout << "Ошибка: сторона должна быть больше 0.\n";
+                } else {
+                    cout << "Высота = " << equilateralHeight(a) << "\n";
+                }
                 break;
             }
+            case 6: {
+                double a, b, c;
+                cout << "Введите стороны треугольника a, b, c: ";
+                cin >> a >> b >> c;
+                if (a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a) {
+                    cout << "Ошибка: треугольник с такими сторонами не существует.\n";
+                } else {
+                    cout << "Площадь = " << heronArea(a, b, c) << "\n";
+                }
+                break;
+            }
+            case 7: {
+                double a, b, c;
+                cout << "Введите стороны треугольника a, b, c: ";
+                cin >> a >> b >> c;
+                if (a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a) {
+                    cout << "Ошибка: треугольник с такими сторонами не существует.\n";
+                } else {
+                    cout << "Периметр = " << trianglePerimeter(a, b, c) << "\n";
+                }
+                break;
+            }
+            // === КОНЕЦ БЛОКА ОБРАБОТКИ ===
             case 0:
-                cout << "Выход.\n";
+                cout << "Работа завершена.\n";
                 break;
             default:
-                cout << "Неверный пункт.\n";
+                cout << "Такого пункта нет.\n";
         }
     } while (choice != 0);
+
     return 0;
 }
