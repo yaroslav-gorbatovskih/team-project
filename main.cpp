@@ -21,22 +21,30 @@ int main() {
         cout << "Выберите пункт: ";
         cin >> choice;
 
-        double a, b;
-
         switch (choice) {
-            // === БЛОК ОБРАБОТКИ: каждый участник добавляет свои case ===
-        case 4: 
-            cout << "Введите радиус и высоту r и h: ";
-            cin >> a >> b;
-            cout << "Объём = " << cylinderVolume(a, b) << "\n";
-            break;
-        case 5:
-            cout << "Введите радиус и высоту r и h: ";
-            cin >> a >> b;
-            cout << "Площадь поверхности = " << cylinderSurface(a, b) << "\n";
-            break;
-            // === КОНЕЦ БЛОКА ОБРАБОТКИ ===
-            case 0:
+                // === БЛОК ОБРАБОТКИ: каждый участник добавляет свои case ===
+            case 4: {
+                double r, h;
+                cout << "Введите радиус и высоту r и h: ";
+                cin >> r >> h;
+                if (r <= 0 || h <= 0)
+                    printf("\nОшибка ввода: невалидные значения\n");
+                else
+                    cout << "Объём = " << cylinderVolume(r, h) << "\n";
+                break;
+            }
+            case 5: {
+                double r, h;
+                cout << "Введите радиус и высоту r и h: ";
+                cin >> r >> h;
+                if (r <= 0 || h <= 0)
+                    printf("\nОшибка ввода: невалидные значения\n");
+                else
+                    cout << "Площадь поверхности = " << cylinderSurface(r, h) << "\n";
+                break;
+                // === КОНЕЦ БЛОКА ОБРАБОТКИ ===
+            }
+            case 0: 
                 cout << "Работа завершена.\n";
                 break;
             default:

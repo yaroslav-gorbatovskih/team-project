@@ -4,7 +4,8 @@
 
 // Площадь поверхности
 double cylinderSurface(double r, double h) {
-	return 2.0 * 3.1415926 * r * (r + h);
+	const double PI = 3.14159265358979;
+	return 2.0 * PI * r * (r + h);
 }
 
 // Объём цилиндра
